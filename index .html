@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>آنلاین شاپ امیر — فروشگاه اینترنتی حرفه‌ای</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b14; --panel:#0f1524; --border:rgba(255,255,255,.08); --border2:rgba(255,255,255,.14);
+  --text:#eef1f8; --muted:#9099b2; --primary:#7c6cff; --primary-2:#b06cff; --accent:#25d0e8;
+  --ok:#12b981; --err:#ef4444; --warn:#f59e0b; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',system-ui,sans-serif;
+  background:
+    radial-gradient(1100px 620px at 88% -12%, rgba(124,108,255,.28) 0%, transparent 62%),
+    radial-gradient(900px 520px at -8% 6%, rgba(37,208,232,.18) 0%, transparent 58%),
+    var(--bg);
+  color:var(--text); min-height:100vh; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit}
+a{color:inherit;text-decoration:none}
+.hidden{display:none !important}
+
+/* ---------- Header ---------- */
+.header{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:rgba(7,11,20,.72);border-bottom:1px solid var(--border)}
+.header-inner{max-width:1300px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;white-space:nowrap;cursor:pointer}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary-2) 55%, var(--accent));display:grid;place-items:center;font-size:18px;box-shadow:0 8px 22px -8px rgba(124,108,255,.85)}
+.logo span{background:linear-gradient(90deg,#fff,#b6b0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.search{flex:1;max-width:520px;position:relative}
+.search input{width:100%;padding:11px 42px 11px 16px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text);font-size:14px;outline:none;transition:.2s}
+.search input:focus{border-color:rgba(124,108,255,.6);background:rgba(255,255,255,.08)}
+.search .ico{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
+.nav-actions{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.icon-btn{position:relative;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:rgba(255,255,255,.05);border:1px solid var(--border);transition:.2s}
+.icon-btn:hover{background:rgba(255,255,255,.1);transform:translateY(-1px)}
+.badge{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:linear-gradient(135deg,#ff4d6d,#ff8a3d);font-size:11px;font-weight:700;display:grid;place-items:center;color:#fff;box-shadow:0 4px 12px -2px rgba(255,77,109,.7)}
+.btn{padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:.2s;display:inline-flex;align-items:center;gap:8px;justify-content:center;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;box-shadow:0 10px 26px -10px rgba(124,108,255,.9)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(124,108,255,1)}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-ok{background:linear-gradient(135deg,#0ea472,#12b981);color:#fff}
+.btn-danger{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff}
+.btn-warn{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none !important}
+
+/* ---------- Layout ---------- */
+.container{max-width:1300px;margin:0 auto;padding:0 20px}
+.hero{position:relative;padding:64px 0 48px;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 0%, rgba(124,108,255,.22), transparent 70%);pointer-events:none}
+.hero-inner{position:relative;text-align:center;max-width:820px;margin:0 auto}
+.hero h1{font-size:clamp(30px,5.2vw,54px);line-height:1.15;font-weight:900;letter-spacing:-1px}
+.hero h1 .grad{background:linear-gradient(90deg,#7c6cff,#b06cff 45%,#25d0e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:16px;margin-top:16px;line-height:1.9;max-width:600px;margin-inline:auto}
+.hero-cta{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.stats{display:flex;gap:28px;justify-content:center;margin-top:44px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat b{font-size:26px;font-weight:800;display:block;background:linear-gradient(135deg,#fff,#a9a2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:13px}
+
+.section{padding:34px 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.section-title{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px}
+.section-title::before{content:'';width:5px;height:24px;border-radius:4px;background:linear-gradient(180deg,var(--primary),var(--accent))}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);transition:.2s;cursor:pointer}
+.chip:hover{color:var(--text);background:rgba(255,255,255,.1)}
+.chip.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-color:transparent;box-shadow:0 8px 20px -8px rgba(124,108,255,.9)}
+
+/* ---------- Product Grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.p-card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:.3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;position:relative}
+.p-card:hover{transform:translateY(-6px);border-color:rgba(124,108,255,.45);box-shadow:0 22px 44px -22px rgba(124,108,255,.65)}
+.p-thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(circle at 50% 30%, rgba(124,108,255,.25), transparent 70%), #0c1220}
+.p-thumb img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.p-card:hover .p-thumb img{transform:scale(1.07)}
+.p-cat{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(7,11,20,.7);backdrop-filter:blur(8px);border:1px solid var(--border2);color:#c9c3ff}
+.p-stock{position:absolute;bottom:10px;right:10px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(18,185,129,.16);color:#6ee7b7;border:1px solid rgba(18,185,129,.35)}
+.p-stock.low{background:rgba(245,158,11,.16);color:#fcd34d;border-color:rgba(245,158,11,.35)}
+.p-stock.out{background:rgba(239,68,68,.16);color:#fca5a5;border-color:rgba(239,68,68,.35)}
+.p-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.p-name{font-weight:700;font-size:15px;line-height:1.5;min-height:44px}
+.p-desc{color:var(--muted);font-size:12.5px;line-height:1.7;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p-price{display:flex;align-items:baseline;gap:6px;font-weight:800;font-size:17px;color:#fff}
+.p-actions{display:flex;gap:8px;margin-top:4px}
+.p-actions .btn{flex:1;padding:9px 10px;font-size:13px}
+
+.empty{text-align:center;padding:60px 20px;color:var(--muted);border:1px dashed var(--border2);border-radius:var(--radius);background:rgba(255,255,255,.02)}
+.empty .big{font-size:44px;margin-bottom:12px;opacity:.7}
+
+/* ---------- Drawer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(3,5,10,.7);backdrop-filter:blur(4px);z-index:90;opacity:0;pointer-events:none;transition:.3s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(420px,92vw);background:linear-gradient(180deg,#0e1423,#0a0f1c);border-left:1px solid var(--border);z-index:100;transform:translateX(-100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:0 0 60px rgba(0,0,0,.6)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.drawer-head h3{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
+.drawer-body{flex:1;overflow-y:auto;padding:14px}
+.drawer-foot{padding:16px 20px;border-top:1px solid var(--border);background:rgba(0,0,0,.25)}
+
+.cart-item{display:flex;gap:12px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--border);margin-bottom:10px}
+.cart-item img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.cart-item .ci-info{flex:1;min-width:0}
+.cart-item .ci-name{font-weight:600;font-size:13.5px;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cart-item .ci-price{color:#a9a2ff;font-weight:700;font-size:13px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--border2);border-radius:10px;overflow:hidden;background:rgba(0,0,0,.3);margin-top:6px}
+.qty button{width:28px;height:28px;display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--muted)}
+.qty button:hover{background:rgba(255,255,255,.1);color:#fff}
+.qty span{min-width:30px;text-align:center;font-size:13px;font-weight:700}
+.ci-remove{color:#f87171;font-size:18px;align-self:flex-start;padding:2px 6px;border-radius:8px}
+.ci-remove:hover{background:rgba(239,68,68,.15)}
+.summary-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;color:var(--muted)}
+.summary-row.total{font-size:17px;font-weight:800;color:#fff;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-card{width:min(440px,100%);max-height:90vh;overflow-y:auto;background:linear-gradient(180deg,#101728,#0a0f1c);border:1px solid var(--border2);border-radius:20px;padding:26px;box-shadow:0 30px 80px -20px rgba(0,0,0,.85);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-head h3{font-size:19px;font-weight:800}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.05);padding:5px;border-radius:12px;margin-bottom:18px}
+.tab{flex:1;padding:9px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--muted);transition:.2s;text-align:center}
+.tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff}
+
+/* ---------- Forms ---------- */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#c6cbe0}
+.field input,.field textarea,.field select{width:100%;padding:11px 14px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--border2);color:var(--text);font-size:14px;outline:none;transition:.2s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:rgba(124,108,255,.75);background:rgba(255,255,255,.08);box-shadow:0 0 0 3px rgba(124,108,255,.15)}
+.field textarea{resize:vertical;min-height:84px}
+.field .hint{font-size:11.5px;color:var(--muted);margin-top:5px}
+.form-error{color:#fca5a5;font-size:13px;margin-bottom:12px;padding:10px;border-radius:10px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3)}
+
+/* ---------- Card Box ---------- */
+.card-box{background:linear-gradient(135deg,rgba(124,108,255,.16),rgba(37,208,232,.1));border:1px solid rgba(124,108,255,.35);border-radius:16px;padding:18px;margin-bottom:16px}
+.card-box .lbl{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.card-num{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(0,0,0,.35);border-radius:12px;padding:12px 14px;font-family:'Courier New',monospace;font-size:17px;font-weight:700;letter-spacing:2px;direction:ltr;color:#fff}
+.copy-btn{padding:7px 12px;border-radius:9px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid var(--border2);color:#fff;white-space:nowrap}
+.copy-btn:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- Orders ---------- */
+.order-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
+.order-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.order-id{font-family:monospace;font-size:13px;color:var(--muted)}
+.status{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.status.pending{background:rgba(245,158,11,.16);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}
+.status.approved{background:rgba(37,208,232,.16);color:#67e8f9;border:1px solid rgba(37,208,232,.35)}
+.status.shipped{background:rgba(124,108,255,.18);color:#c4b5fd;border:1px solid rgba(124,108,255,.4)}
+.status.delivered{background:rgba(18,185,129,.16);color:#6ee7b7;border:1px solid rgba(18,185,129,.35)}
+.status.rejected{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
+.order-items{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:10px}
+.order-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px dashed var(--border)}
+.order-total{font-weight:800;font-size:15px}
+
+/* ---------- Checkout ---------- */
+.checkout-grid{display:grid;grid-template-columns:1fr 380px;gap:22px}
+@media(max-width:900px){.checkout-grid{grid-template-columns:1fr}}
+
+/* ---------- Admin ---------- */
+.admin-layout{display:grid;grid-template-columns:220px 1fr;gap:20px;padding:24px 0}
+@media(max-width:820px){.admin-layout{grid-template-columns:1fr}}
+.admin-nav{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:10px;height:fit-content;position:sticky;top:90px}
+.admin-nav button{width:100%;text-align:right;padding:11px 14px;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted);transition:.2s;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.admin-nav button:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.admin-nav button.active{background:linear-gradient(135deg,rgba(124,108,255,.25),rgba(37,208,232,.12));color:#fff;border:1px solid rgba(124,108,255,.35)}
+.admin-panel{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:16px;padding:20px}
+.admin-panel h3{font-size:17px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.stat-card{padding:18px;border-radius:14px;background:linear-gradient(135deg,rgba(124,108,255,.15),rgba(37,208,232,.07));border:1px solid var(--border2)}
+.stat-card .v{font-size:24px;font-weight:900;margin-bottom:4px}
+.stat-card .l{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--border)}
+th{font-weight:700;color:var(--muted);font-size:12.5px}
+tr:last-child td{border-bottom:none}
+.phone-link{color:#67e8f9;font-family:monospace;direction:ltr;display:inline-block}
+.phone-link:hover{text-decoration:underline}
+
+/* ---------- Toast ---------- */
+#toast-root{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;background:rgba(15,21,36,.96);border:1px solid var(--border2);backdrop-filter:blur(10px);box-shadow:0 14px 40px -12px rgba(0,0,0,.8);animation:toastIn .35s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:9px;transition:.3s}
+.toast.ok{border-color:rgba(18,185,129,.5);color:#6ee7b7}
+.toast.err{border-color:rgba(239,68,68,.5);color:#fca5a5}
+.toast.info{border-color:rgba(37,208,232,.5);color:#67e8f9}
+@keyframes toastIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
+
+/* ---------- WhatsApp ---------- */
+.wa-btn{position:fixed;bottom:22px;right:22px;z-index:80;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#25d366,#128c7e);display:grid;place-items:center;color:#fff;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);transition:.25s;animation:waPulse 2.4s infinite}
+.wa-btn:hover{transform:scale(1.1)}
+.wa-btn svg{width:30px;height:30px}
+@keyframes waPulse{0%,100%{box-shadow:0 12px 30px -8px rgba(37,211,102,.7),0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 12px 30px -8px rgba(37,211,102,.7),0 0 0 14px rgba(37,211,102,0)}}
+
+/* ---------- Footer ---------- */
+.footer{border-top:1px solid var(--border);margin-top:60px;padding:32px 0;background:rgba(0,0,0,.25)}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.footer p{color:var(--muted);font-size:13px}
+.footer .wa-txt{color:#6ee7b7;font-family:monospace;direction:ltr}
+
+/* ---------- Responsive ---------- */
+@media(max-width:760px){
+  .search{display:none}
+  .header-inner{padding:12px 14px;gap:10px}
+  .logo{font-size:16px}
+  .logo-mark{width:34px;height:34px}
+  .hero{padding:40px 0 30px}
+  .stats{gap:18px}
+  .stat b{font-size:21px}
+  .container{padding:0 14px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .p-name{font-size:13.5px;min-height:38px}
+  .p-price{font-size:15px}
+  .p-actions .btn{font-size:12px;padding:8px 6px}
+  .admin-layout{padding:16px 0;gap:14px}
+  .admin-nav{position:static;display:flex;gap:6px;overflow-x:auto}
+  .admin-nav button{white-space:nowrap;margin-bottom:0;justify-content:center}
+  .card-num{font-size:14px;letter-spacing:1px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo" onclick="go('shop')">
+      <div class="logo-mark">🛍️</div>
+      <span>آنلاین شاپ امیر</span>
+    </div>
+    <div class="search">
+      <input id="searchInput" type="text" placeholder="جستجوی محصول..."/>
+      <span class="ico">🔍</span>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="btnOrders" title="سفارش‌های من" onclick="go('orders')">📦</button>
+      <button class="icon-btn" id="btnCart" title="سبد خرید" onclick="openCart()">
+        🛒<span class="badge hidden" id="cartBadge">0</span>
+      </button>
+      <button class="btn btn-ghost btn-sm" id="btnAuth" onclick="openAuth()">ورود / ثبت‌نام</button>
+      <button class="btn btn-primary btn-sm hidden" id="btnAdmin" onclick="go('admin')">پنل مدیریت</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= SHOP VIEW ================= -->
+  <section id="view-shop">
+    <div class="hero">
+      <div class="container hero-inner">
+        <h1>خرید آنلاین، <span class="grad">حرفه‌ای و مطمئن</span></h1>
+        <p>آنلاین شاپ امیر با بهترین قیمت‌ها، ارسال سریع و پشتیبانی ۲۴ ساعته در کنار شماست. تجربه‌ای متفاوت از خرید اینترنتی.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button>
+          <a class="btn btn-ghost" href="https://wa.me/989922305623" target="_blank">💬 پشتیبانی واتساپ</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>+۲۵۰۰</b><span>مشتری راضی</span></div>
+          <div class="stat"><b>+۴۸۰</b><span>محصول متنوع</span></div>
+          <div class="stat"><b>۲۴/۷</b><span>پشتیبانی</span></div>
+          <div class="stat"><b>۹۸٪</b><span>رضایت مشتری</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container section" id="products">
+      <div class="section-head">
+        <div class="section-title">محصولات فروشگاه</div>
+        <div class="chips" id="categoryChips"></div>
+      </div>
+      <div class="grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= ORDERS VIEW ================= -->
+  <section id="view-orders" class="hidden">
+    <div class="container section">
+      <div class="section-head">
+        <div class="section-title">سفارش‌های من</div>
+        <button class="btn btn-ghost btn-sm" onclick="go('shop')">← بازگشت به فروشگاه</button>
+      </div>
+      <div id="ordersList"></div>
+    </div>
+  </section>
+
+  <!-- ================= CHECKOUT VIEW ================= -->
+  <section id="view-checkout" class="hidden">
+    <div class="container section">
+      <div class="section-head">
+        <div class="section-title">تکمیل خرید و پرداخت</div>
+        <button class="btn btn-ghost btn-sm" onclick="go('shop')">← بازگشت به فروشگاه</button>
+      </div>
+      <div class="checkout-grid">
+        <div>
+          <div class="admin-panel">
+            <h3>📍 اطلاعات ارسال</h3>
+            <div class="field"><label>نام و نام خانوادگی</label><input id="coName" type="text" placeholder="مثال: امیر رضایی"/></div>
+            <div class="field"><label>شماره تماس</label><input id="coPhone" type="tel" placeholder="09xxxxxxxxx" style="direction:ltr;text-align:right"/></div>
+            <div class="field"><label>آدرس کامل</label><textarea id="coAddress" placeholder="استان، شهر، خیابان، پلاک، واحد"></textarea></div>
+            <div class="field">
+              <label>کد پیگیری پرداخت (اختیاری)</label>
+              <input id="coTracking" type="text" placeholder="شماره پیگیری تراکنش کارت به کارت"/>
+              <div class="hint">پس از واریز مبلغ، شماره پیگیری را وارد کنید تا سفارش سریع‌تر تأیید شود.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="admin-panel">
+            <h3>🧾 خلاصه سفارش</h3>
+            <div id="checkoutSummary"></div>
+          </div>
+          <div class="card-box" style="margin-top:16px">
+            <div class="lbl">💳 مبلغ را به این شماره کارت واریز کنید (بانک ملی)</div>
+            <div class="card-num">
+              <span id="cardNumber">6037-9916-3097-9643</span>
+              <button class="copy-btn" onclick="copyCard()">کپی</button>
+            </div>
+            <div class="hint" style="margin-top:10px;color:var(--muted);font-size:12px">
+              به نام: امیر — پس از واریز، کد پیگیری را در فرم کنار وارد کنید.
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="submitOrder()">✅ ثبت نهایی سفارش</button>
+          <p style="color:var(--muted);font-size:12px;margin-top:10px;text-align:center;line-height:1.8">
+            با ثبت سفارش، درخواست شما برای مدیر ارسال می‌شود و پس از بررسی تأیید خواهد شد.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN VIEW ================= -->
+  <section id="view-admin" class="hidden">
+    <div class="container">
+      <!-- Admin Login -->
+      <div id="adminLogin" class="section" style="max-width:420px;margin:0 auto">
+        <div class="admin-panel">
+          <h3>🔐 ورود مدیر</h3>
+          <div id="adminLoginError" class="form-error hidden"></div>
+          <div class="field"><label>رمز عبور مدیر</label><input id="adminPass" type="password" placeholder="رمز عبور"/></div>
+          <button class="btn btn-primary" style="width:100%" onclick="adminLogin()">ورود به پنل</button>
+          <p style="color:var(--muted);font-size:12px;margin-top:14px;line-height:1.8">
+            رمز پیش‌فرض: <code style="color:#67e8f9;font-family:monospace">amir1404</code><br>
+            برای تغییر رمز، بعد از ورود به بخش «تنظیمات» بروید.
+          </p>
+        </div>
+      </div>
+
+      <!-- Admin Panel -->
+      <div id="adminPanel" class="hidden">
+        <div class="section-head" style="margin-top:20px">
+          <div class="section-title">پنل مدیریت</div>
+          <button class="btn btn-ghost btn-sm" onclick="adminLogout()">خروج از پنل</button>
+        </div>
+        <div class="admin-layout">
+          <nav class="admin-nav">
+            <button data-tab="dash" class="active" onclick="adminTab('dash')">📊 داشبورد</button>
+            <button data-tab="products" onclick="adminTab('products')">📦 محصولات</button>
+            <button data-tab="orders" onclick="adminTab('orders')">🧾 سفارش‌ها</button>
+            <button data-tab="settings" onclick="adminTab('settings')">⚙️ تنظیمات</button>
+          </nav>
+          <div>
+            <div id="adminTab-dash" class="admin-panel"><h3>📊 داشبورد</h3><div id="adminDash"></div></div>
+            <div id="adminTab-products" class="admin-panel hidden"><h3>📦 مدیریت محصولات</h3><div id="adminProducts"></div></div>
+            <div id="adminTab-orders" class="admin-panel hidden"><h3>🧾 سفارش‌ها</h3><div id="adminOrders"></div></div>
+            <div id="adminTab-settings" class="admin-panel hidden"><h3>⚙️ تنظیمات</h3><div id="adminSettings"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= CART DRAWER ================= -->
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>🛒 سبد خرید</h3>
+    <button class="icon-btn" onclick="closeCart()" style="width:36px;height:36px;font-size:16px">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- ================= AUTH MODAL ================= -->
+<div class="modal" id="authModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>👤 حساب کاربری</h3>
+      <button class="icon-btn" onclick="closeAuth()" style="width:36px;height:36px;font-size:16px">✕</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" id="tabLogin" onclick="switchAuthTab('login')">ورود</button>
+      <button class="tab" id="tabRegister" onclick="switchAuthTab('register')">ثبت‌نام</button>
+    </div>
+    <div id="authError" class="form-error hidden"></div>
+    <div id="formLogin">
+      <div class="field"><label>شماره موبایل</label><input id="logPhone" type="tel" placeholder="09xxxxxxxxx" style="direction:ltr;text-align:right"></div>
+      <div class="field"><label>رمز عبور</label><input id="logPass" type="password" placeholder="••••••"></div>
+      <button class="btn btn-primary" style="width:100%" onclick="doLogin()">ورود به حساب</button>
+    </div>
+    <div id="formRegister" class="hidden">
+      <div class="field"><label>نام و نام خانوادگی</label><input id="regName" type="text" placeholder="مثال: امیر رضایی"></div>
+      <div class="field"><label>شماره موبایل</label><input id="regPhone" type="tel" placeholder="09xxxxxxxxx" style="direction:ltr;text-align:right"></div>
+      <div class="field"><label>رمز عبور</label><input id="regPass" type="password" placeholder="حداقل ۴ کاراکتر"></div>
+      <button class="btn btn-primary" style="width:100%" onclick="doRegister()">ساخت حساب</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="logo" style="margin-bottom:10px;cursor:default">
+        <div class="logo-mark">🛍️</div><span>آنلاین شاپ امیر</span>
+      </div>
+      <p>فروشگاه اینترنتی حرفه‌ای — ارسال سریع، پشتیبانی ۲۴ ساعته</p>
+    </div>
+    <div style="text-align:left">
+      <p>پشتیبانی واتساپ: <a class="wa-txt" href="https://wa.me/989922305623" target="_blank">09922305623</a></p>
+      <p style="margin-top:6px"><a href="#" onclick="go('admin');return false" style="color:var(--muted);font-size:12.5px">🔐 پنل مدیریت</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= WHATSAPP FLOATING BUTTON ================= -->
+<a class="wa-btn" href="https://wa.me/989922305623?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A7%D8%B2%20%D8%B3%D8%A7%DB%8C%D8%AA%20%D8%A2%D9%86%D9%84%D8%A7%DB%8C%D9%86%20%D8%B4%D8%A7%D9%BE%20%D8%A7%D9%85%DB%8C%D8%B1%20%D8%B3%D9%88%D8%A7%D9%84%20%D8%AF%D8%A7%D8%B1%D9%85" target="_blank" title="پشتیبانی واتساپ">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<div id="toast-root"></div>
+
+<script>
+/* ============================================================
+   CONFIG — تنظیمات اصلی
+============================================================ */
+const CONFIG = {
+  shopName: 'آنلاین شاپ امیر',
+  cardNumber: '6037991630979643',
+  cardNumberPretty: '6037-9916-3097-9643',
+  whatsapp: '989922305623',
+  adminDefaultPass: 'amir1404'
+};
+
+/* ============================================================
+   STORAGE
+============================================================ */
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+};
+
+/* ============================================================
+   STATE
+============================================================ */
+const state = {
+  users: LS.get('os_users', []),
+  products: LS.get('os_products', null),
+  orders: LS.get('os_orders', []),
+  session: LS.get('os_session', null),
+  adminSession: LS.get('os_admin_session', false),
+  adminPass: LS.get('os_admin_pass', CONFIG.adminDefaultPass),
+  carts: LS.get('os_carts', {}),
+  search: '',
+  category: 'همه',
+  adminTab: 'dash',
+  view: 'shop'
+};
+
+/* ============================================================
+   HELPERS
+============================================================ */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => Number(n || 0).toLocaleString('fa-IR') + ' تومان';
+const faNum = n => Number(n || 0).toLocaleString('fa-IR');
+
+function toast(msg, type='info'){
+  const root = document.getElementById('toast-root');
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  root.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(10px)';
+    setTimeout(() => el.remove(), 300);
+  }, 2600);
+}
+
+/* ============================================================
+   DEFAULT PRODUCTS
+============================================================ */
+function defaultProducts(){
+  return [
+    {id:'p1', name:'هدفون بی‌سیم پرو مکس', price:2450000, category:'الکترونیک', stock:12,
+     image:'https://picsum.photos/seed/headphone/600/450',
+     desc:'هدفون حرفه‌ای با نویز کنسلینگ فعال، ۴۰ ساعت شارژ و کیفیت صدای فوق‌العاده.'},
+    {id:'p2', name:'ساعت هوشمند سری ۹', price:3890000, category:'الکترونیک', stock:8,
+     image:'https://picsum.photos/seed/watch/600/450',
+     desc:'نمایشگر AMOLED، پایش ضربان قلب و اکسیژن خون، ضد آب تا ۵۰ متر.'},
+    {id:'p3', name:'کیف چرم دست‌دوز', price:1290000, category:'مد و پوشاک', stock:20,
+     image:'https://picsum.photos/seed/bag/600/450',
+     desc:'کیف چرم طبیعی با دوخت دست، طراحی مدرن و جادار مناسب استفاده روزمره.'},
+    {id:'p4', name:'کفش ورزشی رانینگ', price:1790000, category:'مد و پوشاک', stock:5,
+     image:'https://picsum.photos/seed/shoes/600/450',
+     desc:'کفش سبک و راحت با زیره ضد لغزش، مناسب دویدن و پیاده‌روی طولانی.'},
+    {id:'p5', name:'پاوربانک ۲۰۰۰۰ میلی‌آمپر', price:890000, category:'الکترونیک', stock:30,
+     image:'https://picsum.photos/seed/powerbank/600/450',
+     desc:'شارژ سریع ۲۲.۵ وات، دو پورت USB و Type-C، نمایشگر دیجیتال درصد شارژ.'},
+    {id:'p6', name:'عطر مردانه ادوپرفیوم', price:1650000, category:'آرایشی', stock:15,
+     image:'https://picsum.photos/seed/perfume/600/450',
+     desc:'رایحه گرم و ماندگار با ترکیب چوب، ادویه و عنبر. حجم ۱۰۰ میلی‌لیتر.'},
+    {id:'p7', name:'ماوس گیمینگ RGB', price:750000, category:'الکترونیک', stock:3,
+     image:'https://picsum.photos/seed/mouse/600/450',
+     desc:'سنسور ۱۶۰۰۰ DPI، ۸ دکمه قابل برنامه‌ریزی و نورپردازی RGB.'},
+    {id:'p8', name:'ست مراقبت پوست', price:2100000, category:'آرایشی', stock:10,
+     image:'https://picsum.photos/seed/skincare/600/450',
+     desc:'ست کامل شامل شوینده، تونر، سرم و مرطوب‌کننده با مواد طبیعی.'}
+  ];
+}
+if(!state.products || state.products.length === 0){
+  state.products = defaultProducts();
+  saveProducts();
+}
+function saveProducts(){ LS.set('os_products', state.products); }
+
+/* ============================================================
+   VIEW ROUTER
+============================================================ */
+function go(view){
+  state.view = view;
+  ['shop','orders','checkout','admin'].forEach(v => {
+    document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+  });
+  if(view === 'orders') renderOrders();
+  if(view === 'checkout') renderCheckout();
+  if(view === 'admin') renderAdminGate();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ============================================================
+   PRODUCTS RENDER
+============================================================ */
+function renderProducts(){
+  const grid = document.getElementById('productsGrid');
+  const q = state.search.trim().toLowerCase();
+  const list = state.products.filter(p => {
+    const matchQ = !q || p.name.toLowerCase().includes(q) || (p.desc || '').toLowerCase().includes(q);
+    const matchC = state.category === 'همه' || p.category === state.category;
+    return matchQ && matchC;
+  });
+  if(list.length === 0){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="big">🔍</div><div>محصولی یافت نشد</div></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const out = p.stock <= 0;
+    const low = p.stock > 0 && p.stock <= 5;
+    const stockCls = out ? 'out' : (low ? 'low' : '');
+    const stockTxt = out ? 'ناموجود' : (low ? `فقط ${faNum(p.stock)} عدد` : `${faNum(p.stock)} عدد موجود`);
+    return `
+    <article class="p-card">
+      <div class="p-thumb">
+        <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"
+             onerror="this.src='https://placehold.co/600x450/0c1220/7c6cff?text=Product'">
+        <span class="p-cat">${esc(p.category || 'عمومی')}</span>
+        <span class="p-stock ${stockCls}">${stockTxt}</span>
+      </div>
+      <div class="p-body">
+        <h3 class="p-name">${esc(p.name)}</h3>
+        <p class="p-desc">${esc(p.desc || '')}</p>
+        <div class="p-price">${money(p.price)}</div>
+        <div class="p-actions">
+          <button class="btn btn-primary" ${out ? 'disabled' : ''} onclick="addToCart('${p.id}')">افزودن به سبد</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function renderCategories(){
+  const cats = ['همه', ...new Set(state.products.map(p => p.category || 'عمومی'))];
+  document.getElementById('categoryChips').innerHTML = cats.map(c =>
+    `<button class="chip ${state.category === c ? 'active' : ''}" data-cat="${esc(c)}" onclick="setCategory(this.dataset.cat)">${esc(c)}</button>`
+  ).join('');
+}
+function setCategory(c){ state.category = c; renderCategories(); renderProducts(); }
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  state.search = e.target.value;
+  renderProducts();
+});
+
+/* ============================================================
+   CART LOGIC
+============================================================ */
+function getCart(){
+  if(!state.session) return [];
+  return state.carts[state.session.id] || [];
+}
+function setCart(arr){
+  if(!state.session) return;
+  state.carts[state.session.id] = arr;
+  LS.set('os_carts', state.carts);
+  updateCartBadge();
+  renderCart();
+}
+function cartCount(){ return getCart().reduce((s, i) => s + i.qty, 0); }
+function cartTotal(){
+  return getCart().reduce((s, i) => {
+    const p = state.products.find(x => x.id === i.id);
+    return s + (p ? p.price * i.qty : 0);
+  }, 0);
+}
+
+function addToCart(id){
+  if(!state.session){
+    toast('برای افزودن به سبد خرید ابتدا وارد حساب خود شوید', 'info');
+    openAuth();
+    return;
+  }
+  const p = state.products.find(x => x.id === id);
+  if(!p) return;
+  if(p.stock <= 0){ toast('این محصول موجود نیست', 'err'); return; }
+  const cart = getCart();
+  const item = cart.find(i => i.id === id);
+  if(item){
+    if(item.qty >= p.stock){ toast('بیشتر از موجودی انبار نیست', 'err'); return; }
+    item.qty++;
+  } else {
+    cart.push({id, qty: 1});
+  }
+  setCart(cart);
+  toast(`«${p.name}» به سبد اضافه شد ✅`, 'ok');
+}
+
+function updateQty(id, delta){
+  const cart = getCart();
+  const item = cart.find(i => i.id === id);
+  const p = state.products.find(x => x.id === id);
+  if(!item || !p) return;
+  item.qty += delta;
+  if(item.qty <= 0){
+    setCart(cart.filter(i => i.id !== id));
+    return;
+  }
+  if(item.qty > p.stock){
+    item.qty = p.stock;
+    toast('حداکثر موجودی انبار', 'info');
+  }
+  setCart(cart);
+}
+
+function removeFromCart(id){
+  setCart(getCart().filter(i => i.id !== id));
+  toast('محصول از سبد حذف شد', 'info');
+}
+
+function renderCart(){
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  const cart = getCart();
+  if(cart.length === 0){
+    body.innerHTML = `<div class="empty"><div class="big">🛒</div><div>سبد خرید شما خالی است</div></div>`;
+    foot.innerHTML = '';
+    return;
+  }
+  let html = '';
+  let total = 0;
+  cart.forEach(item => {
+    const p = state.products.find(x => x.id === item.id);
+    if(!p) return;
+    total += p.price * item.qty;
+    html += `
+      <div class="cart-item">
+        <img src="${esc(p.image)}" alt="">
+        <div class="ci-info">
+          <div class="ci-name">${esc(p.name)}</div>
+          <div class="ci-price">${money(p.price)}</div>
+          <div class="qty">
+            <button onclick="updateQty('${p.id}',-1)">−</button>
+            <span>${faNum(item.qty)}</span>
+            <button onclick="updateQty('${p.id}',1)">+</button>
+          </div>
+        </div>
+        <button class="ci-remove" onclick="removeFromCart('${p.id}')" title="حذف">✕</button>
+      </div>`;
+  });
+  body.innerHTML = html;
+  foot.innerHTML = `
+    <div class="summary-row"><span>تعداد اقلام</span><span>${faNum(cartCount())} عدد</span></div>
+    <div class="summary-row"><span>هزینه ارسال</span><span>رایگان</span></div>
+    <div class="summary-row total"><span>مبلغ قابل پرداخت</span><span>${money(total)}</span></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="closeCart();go('checkout')">ادامه و پرداخت ←</button>
+  `;
+}
+
+function openCart(){
+  if(!state.session){
+    toast('ابتدا وارد حساب خود شوید', 'info');
+    openAuth();
+    return;
+  }
+  renderCart();
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeCart(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+function updateCartBadge(){
+  const c = cartCount();
+  const el = document.getElementById('cartBadge');
+  if(c > 0){ el.textContent = faNum(c); el.classList.remove('hidden'); }
+  else el.classList.add('hidden');
+}
+
+/* ============================================================
+   AUTH
+============================================================ */
+function openAuth(tab = 'login'){
+  document.getElementById('authModal').classList.add('open');
+  switchAuthTab(tab);
+}
+function closeAuth(){
+  document.getElementById('authModal').classList.remove('open');
+  document.getElementById('authError').classList.add('hidden');
+}
+function switchAuthTab(tab){
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+  document.getElementById('formLogin').classList.toggle('hidden', tab !== 'login');
+  document.getElementById('formRegister').classList.toggle('hidden', tab !== 'register');
+  document.getElementById('authError').classList.add('hidden');
+}
+
+function showAuthError(msg){
+  const el = document.getElementById('authError');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+
+function doRegister(){
+  const name = document.getElementById('regName').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const pass = document.getElementById('regPass').value;
+  if(!name || !phone || !pass){ showAuthError('لطفاً همه فیلدها را تکمیل کنید'); return; }
+  if(!/^09\d{9}$/.test(phone)){ showAuthError('شماره موبایل نامعتبر است (مثال: 09123456789)'); return; }
+  if(pass.length < 4){ showAuthError('رمز عبور باید حداقل ۴ کاراکتر باشد'); return; }
+  if(state.users.some(u => u.phone === phone)){ showAuthError('این شماره قبلاً ثبت شده است'); return; }
+  const user = {id: 'u' + Date.now(), name, phone, pass};
+  state.users.push(user);
+  LS.set('os_users', state.users);
+  state.session = {id: user.id, name: user.name, phone: user.phone};
+  LS.set('os_session', state.session);
+  closeAuth();
+  updateAuthUI();
+  renderCart();
+  toast('حساب شما ساخته شد 🎉', 'ok');
+}
+
+function doLogin(){
+  const phone = document.getElementById('logPhone').value.trim();
+  const pass = document.getElementById('logPass').value;
+  const user = state.users.find(u => u.phone === phone && u.pass === pass);
+  if(!user){ showAuthError('شماره موبایل یا رمز عبور اشتباه است'); return; }
+  state.session = {id: user.id, name: user.name, phone: user.phone};
+  LS.set('os_session', state.session);
+  closeAuth();
+  updateAuthUI();
+  renderCart();
+  toast('خوش آمدید، ' + user.name + ' 👋', 'ok');
+}
+
+function logout(){
+  state.session = null;
+  LS.set('os_session', null);
+  updateAuthUI();
+  renderCart();
+  updateCartBadge();
+  toast('از حساب خارج شدید', 'info');
+  if(['orders','checkout'].includes(state.view)) go('shop');
+}
+
+function updateAuthUI(){
+  const btn = document.getElementById('btnAuth');
+  if(state.session){
+    btn.textContent = '👤 ' + state.session.name.split(' ')[0];
+    btn.onclick = logout;
+    btn.title = 'برای خروج کلیک کنید';
+  } else {
+    btn.textContent = 'ورود / ثبت‌نام';
+    btn.onclick = () => openAuth();
+    btn.title = '';
+  }
+  document.getElementById('btnAdmin').classList.toggle('hidden', !state.adminSession);
+  updateCartBadge();
+}
+
+/* ============================================================
+   ORDERS (USER)
+============================================================ */
+function renderOrders(){
+  const wrap = document.getElementById('ordersList');
+  if(!state.session){
+    wrap.innerHTML = `<div class="empty"><div class="big">🔒</div><div>برای مشاهده سفارش‌ها وارد شوید</div><br><button class="btn btn-primary" onclick="openAuth()">ورود / ثبت‌نام</button></div>`;
+    return;
+  }
+  const list = state.orders.filter(o => o.userId === state.session.id);
+  if(list.length === 0){
+    wrap.innerHTML = `<div class="empty"><div class="big">📦</div><div>هنوز سفارشی ثبت نکرده‌اید</div><br><button class="btn btn-primary" onclick="go('shop')">مشاهده محصولات</button></div>`;
+    return;
+  }
+  const statusMap = {pending:'در انتظار تأیید', approved:'تأیید شده', shipped:'ارسال شده', delivered:'تحویل داده شده', rejected:'رد شده'};
+  wrap.innerHTML = list.map(o => `
+    <div class="order-card">
+      <div class="order-head">
+        <div>
+          <div class="order-id">کد سفارش: ${o.id}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">${new Date(o.createdAt).toLocaleString('fa-IR')}</div>
+        </div>
+        <span class="status ${o.status}">${statusMap[o.status] || o.status}</span>
+      </div>
+      <div class="order-items">
+        ${o.items.map(i => `• ${esc(i.name)} × ${faNum(i.qty)} — ${money(i.price * i.qty)}`).join('<br>')}
+      </div>
+      <div class="order-foot">
+        <span class="order-total">مجموع: ${money(o.total)}</span>
+        ${o.tracking ? `<span style="font-size:12px;color:var(--muted)">کد پیگیری: <b style="direction:ltr;display:inline-block;font-family:monospace">${esc(o.tracking)}</b></span>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ============================================================
+   CHECKOUT
+============================================================ */
+function renderCheckout(){
+  if(!state.session){ toast('ابتدا وارد حساب شوید', 'info'); openAuth(); go('shop'); return; }
+  const cart = getCart();
+  if(cart.length === 0){ toast('سبد خرید خالی است', 'info'); go('shop'); return; }
+  let html = '';
+  let total = 0;
+  cart.forEach(item => {
+    const p = state.products.find(x => x.id === item.id);
+    if(!p) return;
+    total += p.price * item.qty;
+    html += `<div class="summary-row"><span>${esc(p.name)} × ${faNum(item.qty)}</span><span>${money(p.price * item.qty)}</span></div>`;
+  });
+  html += `<div class="summary-row"><span>ارسال</span><span>رایگان</span></div>`;
+  html += `<div class="summary-row total"><span>مجموع</span><span>${money(total)}</span></div>`;
+  document.getElementById('checkoutSummary').innerHTML = html;
+  document.getElementById('coName').value = state.session.name || '';
+  document.getElementById('coPhone').value = state.session.phone || '';
+}
+
+function submitOrder(){
+  if(!state.session){ openAuth(); return; }
+  const cart = getCart();
+  if(cart.length === 0){ toast('سبد خرید خالی است', 'err'); return; }
+  const name = document.getElementById('coName').value.trim();
+  const phone = document.getElementById('coPhone').value.trim();
+  const address = document.getElementById('coAddress').value.trim();
+  const tracking = document.getElementById('coTracking').value.trim();
+  if(!name){ toast('نام گیرنده را وارد کنید', 'err'); return; }
+  if(!/^09\d{9}$/.test(phone)){ toast('شماره تماس نامعتبر است', 'err'); return; }
+  if(address.length < 10){ toast('آدرس کامل را وارد کنید', 'err'); return; }
+
+  const items = cart.map(i => {
+    const p = state.products.find(x => x.id === i.id);
+    return {id: i.id, name: p.name, price: p.price, qty: i.qty, image: p.image};
+  });
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const order = {
+    id: 'OS-' + Date.now().toString().slice(-8),
+    userId: state.session.id,
+    customer: {name, phone, address},
+    items, total, tracking,
+    status: 'pending',
+    createdAt: Date.now()
+  };
+  state.orders.unshift(order);
+  LS.set('os_orders', state.orders);
+
+  setCart([]);
+  document.getElementById('coTracking').value = '';
+  document.getElementById('coAddress').value = '';
+
+  toast('سفارش شما ثبت شد و در انتظار تأیید مدیر است ✅', 'ok');
+  go('orders');
+}
+
+function copyCard(){
+  navigator.clipboard.writeText(CONFIG.cardNumber).then(
+    () => toast('شماره کارت کپی شد ✅', 'ok'),
+    () => toast('کپی ناموفق بود، دستی کپی کنید', 'err')
+  );
+}
+
+/* ============================================================
+   ADMIN
+============================================================ */
+function renderAdminGate(){
+  const login = document.getElementById('adminLogin');
+  const panel = document.getElementById('adminPanel');
+  if(state.adminSession){
+    login.classList.add('hidden');
+    panel.classList.remove('hidden');
+    adminTab(state.adminTab || 'dash');
+  } else {
+    login.classList.remove('hidden');
+    panel.classList.add('hidden');
+  }
+}
+
+function adminLogin(){
+  const pass = document.getElementById('adminPass').value;
+  const err = document.getElementById('adminLoginError');
+  if(pass !== state.adminPass){
+    err.textContent = 'رمز عبور اشتباه است';
+    err.classList.remove('hidden');
+    return;
+  }
+  err.classList.add('hidden');
+  state.adminSession = true;
+  LS.set('os_admin_session', true);
+  document.getElementById('adminPass').value = '';
+  updateAuthUI();
+  renderAdminGate();
+  toast('به پنل مدیریت خوش آمدید 👋', 'ok');
+}
+
+function adminLogout(){
+  state.adminSession = false;
+  LS.set('os_admin_session', false);
+  updateAuthUI();
+  renderAdminGate();
+  go('shop');
+  toast('از پنل خارج شدید', 'info');
+}
+
+function adminTab(tab){
+  state.adminTab = tab;
+  document.querySelectorAll('.admin-nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  ['dash','products','orders','settings'].forEach(t => {
+    document.getElementById('adminTab-' + t).classList.toggle('hidden', t !== tab);
+  });
+  if(tab === 'dash') renderAdminDash();
+  if(tab === 'products') renderAdminProducts();
+  if(tab === 'orders') renderAdminOrders();
+  if(tab === 'settings') renderAdminSettings();
+}
+
+function renderAdminDash(){
+  const totalOrders = state.orders.length;
+  const pending = state.orders.filter(o => o.status === 'pending').length;
+  const revenue = state.orders.filter(o => ['approved','shipped','delivered'].includes(o.status)).reduce((s, o) => s + o.total, 0);
+  document.getElementById('adminDash').innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-card"><div class="v">${faNum(totalOrders)}</div><div class="l">کل سفارش‌ها</div></div>
+      <div class="stat-card"><div class="v" style="color:#fcd34d">${faNum(pending)}</div><div class="l">در انتظار تأیید</div></div>
+      <div class="stat-card"><div class="v" style="color:#6ee7b7">${money(revenue)}</div><div class="l">درآمد تأییدشده</div></div>
+      <div class="stat-card"><div class="v">${faNum(state.products.length)}</div><div class="l">محصولات</div></div>
+      <div class="stat-card"><div class="v">${faNum(state.users.length)}</div><div class="l">کاربران</div></div>
+    </div>
+  `;
+}
+
+function renderAdminProducts(){
+  document.getElementById('adminProducts').innerHTML = `
+    <h4 style="margin-bottom:14px;font-size:15px">➕ افزودن محصول جدید</h4>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px">
+      <div class="field"><label>نام محصول</label><input id="npName" placeholder="نام محصول"></div>
+      <div class="field"><label>قیمت (تومان)</label><input id="npPrice" type="number" placeholder="مثال: 1500000"></div>
+      <div class="field"><label>دسته‌بندی</label><input id="npCat" placeholder="مثال: الکترونیک"></div>
+      <div class="field"><label>موجودی</label><input id="npStock" type="number" placeholder="تعداد"></div>
+      <div class="field" style="grid-column:1/-1"><label>آدرس تصویر (URL)</label><input id="npImage" placeholder="https://..."></div>
+      <div class="field" style="grid-column:1/-1"><label>توضیحات</label><textarea id="npDesc" placeholder="توضیح کوتاه محصول"></textarea></div>
+    </div>
+    <button class="btn btn-primary" onclick="addProduct()">افزودن محصول</button>
+    <hr style="border:none;border-top:1px solid var(--border);margin:24px 0">
+    <h4 style="margin-bottom:14px;font-size:15px">📋 لیست محصولات</h4>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>تصویر</th><th>نام</th><th>دسته</th><th>قیمت</th><th>موجودی</th><th>عملیات</th></tr></thead>
+        <tbody>
+          ${state.products.map(p => `
+            <tr>
+              <td><img src="${esc(p.image)}" style="width:46px;height:46px;border-radius:8px;object-fit:cover"></td>
+              <td>${esc(p.name)}</td>
+              <td>${esc(p.category || '-')}</td>
+              <td>${money(p.price)}</td>
+              <td>${faNum(p.stock)}</td>
+              <td><button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">حذف</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function addProduct(){
+  const name = document.getElementById('npName').value.trim();
+  const price = Number(document.getElementById('npPrice').value);
+  const category = document.getElementById('npCat').value.trim() || 'عمومی';
+  const stock = Number(document.getElementById('npStock').value) || 0;
+  const image = document.getElementById('npImage').value.trim() || 'https://placehold.co/600x450/0c1220/7c6cff?text=Product';
+  const desc = document.getElementById('npDesc').value.trim();
+  if(!name || !price || price <= 0){ toast('نام و قیمت محصول را وارد کنید', 'err'); return; }
+  state.products.unshift({id: 'p' + Date.now(), name, price, category, stock, image, desc});
+  saveProducts();
+  toast('محصول افزوده شد ✅', 'ok');
+  renderAdminProducts();
+  renderProducts();
+  renderCategories();
+}
+
+function deleteProduct(id){
+  if(!confirm('حذف این محصول؟')) return;
+  state.products = state.products.filter(p => p.id !== id);
+  saveProducts();
+  renderAdminProducts();
+  renderProducts();
+  renderCategories();
+  toast('محصول حذف شد', 'info');
+}
+
+function renderAdminOrders(){
+  if(state.orders.length === 0){
+    document.getElementById('adminOrders').innerHTML = `<div class="empty"><div class="big">🧾</div><div>هنوز سفارشی ثبت نشده</div></div>`;
+    return;
+  }
+  const statusMap = {pending:'در انتظار تأیید', approved:'تأیید شده', shipped:'ارسال شده', delivered:'تحویل داده شده', rejected:'رد شده'};
+  document.getElementById('adminOrders').innerHTML = state.orders.map(o => `
+    <div class="order-card">
+      <div class="order-head">
+        <div>
+          <div style="font-weight:700;font-size:15px">${esc(o.customer.name)}</div>
+          <div class="order-id">کد: ${o.id} — ${new Date(o.createdAt).toLocaleString('fa-IR')}</div>
+        </div>
+        <span class="status ${o.status}">${statusMap[o.status]}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 20px;font-size:13.5px;margin-bottom:12px">
+        <div>📞 <a class="phone-link" href="tel:${esc(o.customer.phone)}">${esc(o.customer.phone)}</a></div>
+        <div>🏠 ${esc(o.customer.address)}</div>
+        ${o.tracking ? `<div>🔑 کد پیگیری: <b style="font-family:monospace">${esc(o.tracking)}</b></div>` : ''}
+      </div>
+      <div class="order-items">
+        ${o.items.map(i => `• ${esc(i.name)} × ${faNum(i.qty)} — ${money(i.price * i.qty)}`).join('<br>')}
+      </div>
+      <div class="order-foot">
+        <span class="order-total">مجموع: ${money(o.total)}</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${o.status === 'pending' ? `
+            <button class="btn btn-ok btn-sm" onclick="setOrderStatus('${o.id}','approved')">✅ تأیید</button>
+            <button class="btn btn-danger btn-sm" onclick="setOrderStatus('${o.id}','rejected')">❌ رد</button>
+          ` : ''}
+          ${o.status === 'approved' ? `<button class="btn btn-warn btn-sm" onclick="setOrderStatus('${o.id}','shipped')">🚚 ارسال شد</button>` : ''}
+          ${o.status === 'shipped' ? `<button class="btn btn-ok btn-sm" onclick="setOrderStatus('${o.id}','delivered')">📦 تحویل شد</button>` : ''}
+          <a class="btn btn-ghost btn-sm" href="https://wa.me/98${o.customer.phone.replace(/^0/,'')}" target="_blank">💬 واتساپ</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setOrderStatus(id, status){
+  const o = state.orders.find(x => x.id === id);
+  if(!o) return;
+  // کاهش موجودی هنگام تأیید سفارش
+  if(status === 'approved' && o.status === 'pending'){
+    o.items.forEach(i => {
+      const p = state.products.find(x => x.id === i.id);
+      if(p) p.stock = Math.max(0, p.stock - i.qty);
+    });
+    saveProducts();
+  }
+  o.status = status;
+  LS.set('os_orders', state.orders);
+  toast('وضعیت سفارش به‌روزرسانی شد ✅', 'ok');
+  renderAdminOrders();
+  renderAdminDash();
+  renderProducts();
+}
+
+function renderAdminSettings(){
+  document.getElementById('adminSettings').innerHTML = `
+    <h4 style="margin-bottom:14px;font-size:15px">🔑 تغییر رمز عبور مدیر</h4>
+    <div class="field" style="max-width:340px"><label>رمز فعلی</label><input id="setOldPass" type="password"></div>
+    <div class="field" style="max-width:340px"><label>رمز جدید</label><input id="setNewPass" type="password"></div>
+    <button class="btn btn-primary" onclick="changeAdminPass()">تغییر رمز</button>
+    <hr style="border:none;border-top:1px solid var(--border);margin:24px 0">
+    <h4 style="margin-bottom:14px;font-size:15px">📞 اطلاعات پشتیبانی</h4>
+    <p style="font-size:13.5px;line-height:2;color:var(--muted)">
+      شماره واتساپ پشتیبانی: <a class="phone-link" href="https://wa.me/${CONFIG.whatsapp}" target="_blank">09922305623</a><br>
+      شماره کارت فروشگاه: <b style="font-family:monospace;direction:ltr;display:inline-block">${CONFIG.cardNumberPretty}</b>
+    </p>
+    <hr style="border:none;border-top:1px solid var(--border);margin:24px 0">
+    <h4 style="margin-bottom:14px;font-size:15px">⚠️ بازنشانی</h4>
+    <p style="font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:12px">
+      داده‌های این نسخه در مرورگر همین دستگاه ذخیره می‌شود. پاک کردن داده‌های مرورگر باعث از بین رفتن محصولات و سفارش‌ها می‌شود.
+    </p>
+    <button class="btn btn-danger btn-sm" onclick="resetAll()">حذف کامل داده‌ها</button>
+  `;
+}
+
+function changeAdminPass(){
+  const oldP = document.getElementById('setOldPass').value;
+  const newP = document.getElementById('setNewPass').value;
+  if(oldP !== state.adminPass){ toast('رمز فعلی اشتباه است', 'err'); return; }
+  if(newP.length < 4){ toast('رمز جدید حداقل ۴ کاراکتر باشد', 'err'); return; }
+  state.adminPass = newP;
+  LS.set('os_admin_pass', newP);
+  toast('رمز عبور تغییر کرد ✅', 'ok');
+  document.getElementById('setOldPass').value = '';
+  document.getElementById('setNewPass').value = '';
+}
+
+function resetAll(){
+  if(!confirm('تمام داده‌ها حذف شود؟ این کار برگشت‌پذیر نیست.')) return;
+  ['os_users','os_products','os_orders','os_session','os_admin_session','os_admin_pass','os_carts']
+    .forEach(k => localStorage.removeItem(k));
+  location.reload();
+}
+
+/* ============================================================
+   INIT
+============================================================ */
+function init(){
+  renderCategories();
+  renderProducts();
+  updateAuthUI();
+  renderCart();
+  go('shop');
+
+  document.getElementById('authModal').addEventListener('click', e => {
+    if(e.target.id === 'authModal') closeAuth();
+  });
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ closeCart(); closeAuth(); }
+  });
+}
+init();
+</script>
+</body>
+</html>
